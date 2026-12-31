@@ -1,0 +1,2 @@
+/api/*  https://tabelinha-jhosk.netlify.app/api/:splat  200
+/media/*  https://tabelinha-jhosk.netlify.app/media/:splat  200

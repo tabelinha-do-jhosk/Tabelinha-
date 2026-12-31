@@ -1,0 +1,47 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>JHOSK · Loja MM2</title><link rel="icon" href="favicon.png">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#0b0714;color:#fff;font:15px system-ui,sans-serif;padding:0 12px 110px}
+header{position:sticky;top:0;background:#0b0714ee;padding:12px 0;z-index:5}h1{font-size:22px;letter-spacing:6px;text-align:center;margin-bottom:10px}
+nav{display:flex;gap:8px;margin-bottom:8px}button{font:inherit;font-weight:700;color:#fff;background:#2a1d47;border:1px solid #6d54b5;border-radius:12px;padding:10px;min-height:42px;transition:scale .15s}button:active{scale:.93}
+nav button{flex:1}button.on,.go{background:#7c4ddf}input{width:100%;font-size:16px;padding:11px;border-radius:12px;border:1px solid #6d54b5;background:#170f29;color:#fff}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px}
+.it{background:#1a1130;border:1px solid #3b2b66;border-radius:14px;padding:8px;text-align:center;display:flex;flex-direction:column;gap:4px;animation:in .35s backwards}.it.sel{border-color:#b794ff;box-shadow:0 0 14px #7c4ddf88}
+.it img{width:62px;height:62px;object-fit:contain;margin:auto}.pair{display:flex;justify-content:center}.pair img{width:44px}small{color:#c4b5ee}
+.q{display:flex;align-items:center;justify-content:space-between;margin-top:auto}.q button{width:34px;min-height:34px;padding:0}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#170f29;border-top:1px solid #6d54b5}#bar button{width:100%}
+dialog{margin:auto;width:92vw;max-width:420px;background:#170f29;color:#fff;border:1px solid #6d54b5;border-radius:16px;padding:16px}textarea{width:100%;height:220px;background:#0b0714;color:#fff;border-radius:10px;padding:10px;font-size:16px;margin-bottom:8px}
+#aviso{position:fixed;left:12px;right:12px;bottom:90px;background:#b3261e;border-radius:12px;padding:12px;z-index:9;white-space:pre-line}
+#proofs img{width:100%;border-radius:12px;margin-bottom:10px}[hidden]{display:none!important}
+@keyframes in{from{opacity:0;translate:0 14px}}@media(prefers-reduced-motion:reduce){.it{animation:none}}
+
+.live{display:flex;justify-content:center;align-items:center;gap:6px;font-size:12px;color:#c4b5ee;margin:-4px 0 10px;text-align:center}
+.live i,.dot{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:#3ddc84;animation:pulse 1.4s infinite;margin-right:4px}
+.tools{display:flex;gap:8px;margin-top:8px}select{flex:1;min-width:0;font-size:16px;border-radius:12px;border:1px solid #6d54b5;background:#170f29;color:#fff;padding:8px}.tools button{width:46px}
+dialog[open]{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}dialog::backdrop{background:#000b}h2{text-align:center;margin-bottom:12px}
+#tuto ol{list-style:none;padding:0}#tuto li{background:#2a1d47;border-radius:12px;padding:12px;margin-bottom:8px;animation:in .5s backwards}#tuto li:nth-child(2){animation-delay:.15s}#tuto li:nth-child(3){animation-delay:.3s}#tuto li span{margin-right:8px;font-size:22px;display:inline-block;animation:bob 1.8s infinite}
+#tuto p,#fim p{text-align:center;margin:10px 0 14px;color:#c4b5ee}#tuto .go,#fim button,.tt{width:100%}
+.tt{display:block;text-align:center;background:#7c4ddf;color:#fff;font-weight:700;padding:13px;border-radius:12px;text-decoration:none;margin-bottom:8px;animation:bob 1.8s infinite}
+.it.out{opacity:.75}.foto{position:relative}.out img{filter:grayscale(1)}.selo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;transform:rotate(-14deg);text-shadow:0 1px 4px #000;animation:pop .5s}
+.it img{animation:bob 3s ease-in-out infinite}.it.sel img{animation:wiggle 1.2s ease-in-out infinite}#ver.tem{animation:glow 1.6s infinite}
+.heart{position:fixed;pointer-events:none;z-index:99;animation:fly .8s forwards}
+@keyframes pulse{50%{opacity:.3;scale:1.4}}@keyframes pop{from{opacity:0;scale:.7}}@keyframes bob{50%{translate:0 -5px}}@keyframes wiggle{25%{rotate:-9deg}75%{rotate:9deg}}@keyframes glow{50%{box-shadow:0 0 20px #b794ff}}@keyframes fly{to{opacity:0;translate:var(--x) -80px;scale:1.6}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.heart{display:none}}
+
+#tipos{display:flex;gap:8px;margin-top:8px}#tipos button{flex:1;padding:8px}#tipos button.on{background:#7c4ddf}
+.it{background:#33255a;border-color:#6d54b5}.it .pair,#lente .pair{background:radial-gradient(circle,#fff,#d5ccef);border-radius:11px;min-height:76px;align-items:center;cursor:zoom-in}
+.pair img{filter:drop-shadow(0 2px 3px #0005)}.out .pair img{filter:grayscale(1)}.selo{color:#fff}#proofs img{cursor:zoom-in}
+#zoom{width:96vw;max-width:900px;max-height:92vh}#lente{overflow:auto;max-height:68vh;border-radius:12px}#lente>img{width:100%;display:block}#lente.perto>img{width:250%}
+#lente .pair{padding:16px;min-height:260px;gap:10px}#lente .pair img{width:46%;height:auto;max-height:260px;margin:0;animation:none}#lente .pair img:only-child{width:80%}#lente.perto .pair{width:220%}#lente .selo{display:none}
+#zoom p{text-align:center;font-size:12px;margin:8px;color:#c4b5ee}#fecharZoom{width:100%}
+body.claro{background:#f3efff;color:#241640}.claro header{background:#f3efffee}.claro input,.claro select,.claro dialog,.claro #bar,.claro textarea{background:#fff;color:#241640}
+.claro .it{background:#fff;border-color:#c9b8f0}.claro button{background:#e6dcff;color:#241640}.claro button.on,.claro .go,.claro #tipos button.on{background:#7c4ddf;color:#fff}
+.claro small,.claro .live,.claro #tuto p,.claro #fim p,.claro #zoom p{color:#5d4a8a}.claro #tuto li{background:#eee7ff}.claro .selo{color:#b3261e;text-shadow:0 1px 3px #fff}
+</style></head><body>
+<header><h1>JHOSK</h1><p class="live"><i></i>Tabela ao vivo: os itens são atualizados em tempo real</p><nav><button class="on" data-t="items">Itens</button><button data-t="sets">Sets</button><button data-t="proofs">Proofs</button></nav><input id="busca" placeholder="🔎 Pesquisar item"><div id="tipos"><button class="on" data-k="">✨ Tudo</button><button data-k="faca">🔪 Facas</button><button data-k="arma">🔫 Armas</button></div><div class="tools"><select id="ordem" aria-label="Ordenar"><option value="caro">Mais caro primeiro</option><option value="barato">Mais barato primeiro</option><option value="az">Nome: A a Z</option><option value="za">Nome: Z a A</option></select><button id="som" aria-label="Ligar ou desligar sons">🔊</button><button id="tema" aria-label="Claro ou escuro">☀️</button><button id="ajuda" aria-label="Como comprar">?</button></div></header>
+<div id="grid">Carregando…</div><div id="proofs" hidden></div><div id="aviso" role="alert" hidden></div>
+<div id="bar"><button class="go" id="ver">Ver meu pedido</button></div>
+<dialog id="dlg"><textarea id="txt" readonly></textarea><button class="go" id="copiar">Copiar texto</button> <button id="fechar">Fechar</button></dialog>
+<dialog id="tuto"><h2>Como comprar 💜</h2><ol><li><span>🛒</span>Escolha seus itens tocando em <b>+</b></li><li><span>📋</span>Toque em <b>Ver meu pedido</b> e copie o texto</li><li><span>💬</span>Mande o texto no privado do <b>Jhosk</b></li></ol><p><i class="dot"></i>A tabela é ao vivo: os itens são atualizados em tempo real.</p><button class="go" id="entendi">Começar a escolher</button></dialog>
+<dialog id="fim"><h2>Texto copiado! ✨</h2><p>Entre no PV do <b>Jhosk</b> e cole esse texto.</p><a class="tt" href="https://www.tiktok.com/@dijota3?_r=1&amp;_t=ZS-9CVoN6GlT4I" target="_blank" rel="noopener">Ir para o TikTok do Jhosk</a><button id="voltar">Voltar à loja</button></dialog>
+<dialog id="zoom" aria-label="Imagem ampliada"><div id="lente"></div><p>Toque na imagem para aproximar</p><button id="fecharZoom">Fechar</button></dialog>
+<script src="entrega.js"></script><script src="app.js"></script></body></html>

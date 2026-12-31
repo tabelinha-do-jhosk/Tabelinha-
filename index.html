@@ -1,47 +1,64 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>JHOSK · Loja MM2</title><link rel="icon" href="favicon.png">
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>JHOSK · Itens de MM2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@700&display=swap">
 <style>
-*{box-sizing:border-box;margin:0}body{background:#0b0714;color:#fff;font:15px system-ui,sans-serif;padding:0 12px 110px}
-header{position:sticky;top:0;background:#0b0714ee;padding:12px 0;z-index:5}h1{font-size:22px;letter-spacing:6px;text-align:center;margin-bottom:10px}
-nav{display:flex;gap:8px;margin-bottom:8px}button{font:inherit;font-weight:700;color:#fff;background:#2a1d47;border:1px solid #6d54b5;border-radius:12px;padding:10px;min-height:42px;transition:scale .15s}button:active{scale:.93}
-nav button{flex:1}button.on,.go{background:#7c4ddf}input{width:100%;font-size:16px;padding:11px;border-radius:12px;border:1px solid #6d54b5;background:#170f29;color:#fff}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px}
-.it{background:#1a1130;border:1px solid #3b2b66;border-radius:14px;padding:8px;text-align:center;display:flex;flex-direction:column;gap:4px;animation:in .35s backwards}.it.sel{border-color:#b794ff;box-shadow:0 0 14px #7c4ddf88}
-.it img{width:62px;height:62px;object-fit:contain;margin:auto}.pair{display:flex;justify-content:center}.pair img{width:44px}small{color:#c4b5ee}
-.q{display:flex;align-items:center;justify-content:space-between;margin-top:auto}.q button{width:34px;min-height:34px;padding:0}
-#bar{position:fixed;left:0;right:0;bottom:0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#170f29;border-top:1px solid #6d54b5}#bar button{width:100%}
-dialog{margin:auto;width:92vw;max-width:420px;background:#170f29;color:#fff;border:1px solid #6d54b5;border-radius:16px;padding:16px}textarea{width:100%;height:220px;background:#0b0714;color:#fff;border-radius:10px;padding:10px;font-size:16px;margin-bottom:8px}
-#aviso{position:fixed;left:12px;right:12px;bottom:90px;background:#b3261e;border-radius:12px;padding:12px;z-index:9;white-space:pre-line}
-#proofs img{width:100%;border-radius:12px;margin-bottom:10px}[hidden]{display:none!important}
-@keyframes in{from{opacity:0;translate:0 14px}}@media(prefers-reduced-motion:reduce){.it{animation:none}}
-
-.live{display:flex;justify-content:center;align-items:center;gap:6px;font-size:12px;color:#c4b5ee;margin:-4px 0 10px;text-align:center}
-.live i,.dot{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:#3ddc84;animation:pulse 1.4s infinite;margin-right:4px}
-.tools{display:flex;gap:8px;margin-top:8px}select{flex:1;min-width:0;font-size:16px;border-radius:12px;border:1px solid #6d54b5;background:#170f29;color:#fff;padding:8px}.tools button{width:46px}
-dialog[open]{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}dialog::backdrop{background:#000b}h2{text-align:center;margin-bottom:12px}
-#tuto ol{list-style:none;padding:0}#tuto li{background:#2a1d47;border-radius:12px;padding:12px;margin-bottom:8px;animation:in .5s backwards}#tuto li:nth-child(2){animation-delay:.15s}#tuto li:nth-child(3){animation-delay:.3s}#tuto li span{margin-right:8px;font-size:22px;display:inline-block;animation:bob 1.8s infinite}
-#tuto p,#fim p{text-align:center;margin:10px 0 14px;color:#c4b5ee}#tuto .go,#fim button,.tt{width:100%}
-.tt{display:block;text-align:center;background:#7c4ddf;color:#fff;font-weight:700;padding:13px;border-radius:12px;text-decoration:none;margin-bottom:8px;animation:bob 1.8s infinite}
-.it.out{opacity:.75}.foto{position:relative}.out img{filter:grayscale(1)}.selo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;transform:rotate(-14deg);text-shadow:0 1px 4px #000;animation:pop .5s}
-.it img{animation:bob 3s ease-in-out infinite}.it.sel img{animation:wiggle 1.2s ease-in-out infinite}#ver.tem{animation:glow 1.6s infinite}
-.heart{position:fixed;pointer-events:none;z-index:99;animation:fly .8s forwards}
-@keyframes pulse{50%{opacity:.3;scale:1.4}}@keyframes pop{from{opacity:0;scale:.7}}@keyframes bob{50%{translate:0 -5px}}@keyframes wiggle{25%{rotate:-9deg}75%{rotate:9deg}}@keyframes glow{50%{box-shadow:0 0 20px #b794ff}}@keyframes fly{to{opacity:0;translate:var(--x) -80px;scale:1.6}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.heart{display:none}}
-
-#tipos{display:flex;gap:8px;margin-top:8px}#tipos button{flex:1;padding:8px}#tipos button.on{background:#7c4ddf}
-.it{background:#33255a;border-color:#6d54b5}.it .pair,#lente .pair{background:radial-gradient(circle,#fff,#d5ccef);border-radius:11px;min-height:76px;align-items:center;cursor:zoom-in}
-.pair img{filter:drop-shadow(0 2px 3px #0005)}.out .pair img{filter:grayscale(1)}.selo{color:#fff}#proofs img{cursor:zoom-in}
-#zoom{width:96vw;max-width:900px;max-height:92vh}#lente{overflow:auto;max-height:68vh;border-radius:12px}#lente>img{width:100%;display:block}#lente.perto>img{width:250%}
-#lente .pair{padding:16px;min-height:260px;gap:10px}#lente .pair img{width:46%;height:auto;max-height:260px;margin:0;animation:none}#lente .pair img:only-child{width:80%}#lente.perto .pair{width:220%}#lente .selo{display:none}
-#zoom p{text-align:center;font-size:12px;margin:8px;color:#c4b5ee}#fecharZoom{width:100%}
-body.claro{background:#f3efff;color:#241640}.claro header{background:#f3efffee}.claro input,.claro select,.claro dialog,.claro #bar,.claro textarea{background:#fff;color:#241640}
-.claro .it{background:#fff;border-color:#c9b8f0}.claro button{background:#e6dcff;color:#241640}.claro button.on,.claro .go,.claro #tipos button.on{background:#7c4ddf;color:#fff}
-.claro small,.claro .live,.claro #tuto p,.claro #fim p,.claro #zoom p{color:#5d4a8a}.claro #tuto li{background:#eee7ff}.claro .selo{color:#b3261e;text-shadow:0 1px 3px #fff}
+:root{--bg:#0d0e11;--s:#15171c;--s2:#1d2027;--l:#2b2f39;--t:#f2f0ea;--m:#989ba5;--a:#a874ff;--on:#fff;color-scheme:dark}
+body.claro{--bg:#f4f2ed;--s:#fff;--s2:#eceae4;--l:#dcd8ce;--t:#17181c;--m:#63656d;--a:#7233d6;--on:#fff;color-scheme:light}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}body{background:var(--bg);color:var(--t);font:15px/1.4 Barlow,system-ui,sans-serif;padding:0 14px 120px;max-width:900px;margin:auto}
+h1,h2{font-family:'Barlow Condensed',Barlow,sans-serif;text-transform:uppercase;letter-spacing:.04em;line-height:1}h1{font-size:30px}h2{font-size:26px;margin-bottom:12px}
+header{display:flex;align-items:center;gap:8px;padding:16px 0 10px}header div{flex:1}.live{font-size:12px;color:var(--m)}.live:before{content:'';display:inline-block;width:7px;height:7px;border-radius:9px;background:#43c983;margin-right:6px;animation:pulse 2s infinite}
+button,input,select{font:inherit;color:var(--t);font-size:16px}button{background:var(--s2);border:1px solid var(--l);border-radius:8px;padding:9px 12px;min-height:40px;font-weight:500;cursor:pointer;transition:transform .15s,border-color .2s,background .2s}button:hover{border-color:var(--a)}button:active{transform:scale(.95)}
+.go{background:var(--a);border-color:var(--a);color:var(--on);font-weight:700;width:100%;min-height:50px}
+input,select{width:100%;background:var(--s);border:1px solid var(--l);border-radius:8px;padding:11px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--l)}nav button{background:none;border:0;border-radius:0;color:var(--m)}nav button.on{color:var(--t)}#risco{position:absolute;bottom:-1px;left:0;height:2px;width:33.33%;background:var(--a);transition:transform .35s cubic-bezier(.2,.9,.2,1)}
+.filtros{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.filtros input{grid-column:1/-1}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.it{background:var(--s);border:1px solid var(--l);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;transition:border-color .25s,transform .25s,box-shadow .25s}@media(hover:hover){.it:hover{transform:translateY(-4px);box-shadow:0 12px 28px #0006}.it:hover img{transform:scale(1.12) rotate(-4deg)}}.it.sel{border-color:var(--a)}
+.foto{position:relative;display:flex;justify-content:center;align-items:center;height:104px;border-radius:8px;background:radial-gradient(circle at 50% 40%,#fff,#cfcdc6);cursor:zoom-in;overflow:hidden}.foto img{width:86px;height:86px;object-fit:contain;transition:transform .3s}.foto.dois img{width:66px}
+.it b{font-weight:700;line-height:1.15}.it small{color:var(--m)}.preco{font:700 22px 'Barlow Condensed',sans-serif;color:var(--a)}
+.q{display:flex;align-items:center;justify-content:space-between;margin-top:auto}.q button{width:42px;padding:0}.out{opacity:.65}.out img{filter:grayscale(1)}.selo{position:absolute;background:#a52a22;color:#fff;font-weight:700;font-size:12px;padding:3px 10px;border-radius:4px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--s);border-top:1px solid var(--l);padding:12px 14px calc(12px + env(safe-area-inset-bottom));z-index:6}#bar button{display:block;max-width:870px;margin:auto}
+dialog{margin:auto;width:94vw;max-width:460px;max-height:90vh;overflow:auto;background:var(--s);color:var(--t);border:1px solid var(--l);border-radius:16px;padding:18px}dialog[open]{animation:sobe .4s cubic-bezier(.2,.9,.2,1)}dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
+dialog label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}dialog p{color:var(--m);margin:8px 0}.linha{display:flex;gap:8px}.linha button{flex:none}pre{white-space:pre-wrap;font:14px/1.5 Barlow,sans-serif;background:var(--bg);border:1px solid var(--l);border-radius:8px;padding:12px;margin:12px 0}
+dialog button{margin-top:8px}ol{padding-left:20px}li{margin:8px 0}a.go{display:block;text-align:center;text-decoration:none;padding:13px;border-radius:8px;margin-top:8px}
+#janela{position:relative;overflow:hidden;border:1px solid var(--l);border-radius:12px;background:var(--bg);height:130px}#janela:after{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--a);box-shadow:0 0 12px var(--a)}#fita{display:flex;gap:8px;position:absolute;top:10px;left:0}#fita figure{width:100px;height:110px;flex:none;background:#e5e3dc;color:#17181c;border-radius:8px;text-align:center;font-size:12px;padding:6px}#fita img{width:74px;height:74px;object-fit:contain;display:block;margin:auto}
+#aviso{position:fixed;left:14px;right:14px;bottom:92px;background:#a52a22;color:#fff;border-radius:10px;padding:12px;z-index:20;white-space:pre-line;animation:sobe .3s}
+#proofs img{width:100%;border-radius:10px;margin-top:10px;cursor:zoom-in;min-height:80px;animation:sobe .4s}#mais{width:100%;margin-top:12px}#lente{overflow:auto;max-height:66vh}#lente img{width:100%}#lente.perto img{width:240%}#lente .foto{height:260px}#lente .foto img{width:46%;height:auto}#lente.perto .foto{width:200%}
+.voa{position:fixed;z-index:30;pointer-events:none;object-fit:contain}
+@keyframes sobe{from{opacity:0;transform:translateY(24px) scale(.97)}}@keyframes pulse{50%{opacity:.3}}
+h1 svg{vertical-align:-1px;animation:bate 1.6s infinite}
+#tipo{grid-column:1/-1;position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:99px;background:var(--s);border:1px solid var(--l)}
+#tipo button{position:relative;z-index:1;background:none;border:0;border-radius:99px;color:var(--m)}#tipo button.on{color:var(--t)}
+#bolha{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:99px;background:linear-gradient(180deg,#c9a5ff66,#8b4dff55);border:1px solid #ffffff55;box-shadow:inset 0 1px 1px #fff8,inset 0 -6px 12px #7c3aed55,0 4px 14px #7c3aed55;backdrop-filter:blur(6px);transition:transform .55s cubic-bezier(.34,1.45,.55,1)}
+#bolha.estica{animation:estica .5s ease}
+.filtros select{grid-column:1/-1}
+#chances{max-height:170px;overflow:auto;margin-top:8px;font-size:13px}#chances div{display:flex;justify-content:space-between;padding:3px 2px;border-bottom:1px solid var(--l)}
+@keyframes estica{40%{scale:1.14 .86}70%{scale:.96 1.04}}@keyframes bate{10%,30%{transform:scale(1.18)}20%,45%{transform:scale(1)}}
+*{-webkit-tap-highlight-color:transparent}button{-webkit-user-select:none;user-select:none}button:focus:not(:focus-visible),select:focus:not(:focus-visible){outline:0}
+.vidro{border-radius:99px!important;background:linear-gradient(180deg,#c9a5ff66,#8b4dff55)!important;border:1px solid #ffffff55!important;box-shadow:inset 0 1px 1px #fff8,inset 0 -6px 12px #7c3aed55,0 4px 14px #7c3aed55;transition:transform .55s cubic-bezier(.34,1.45,.55,1)!important}
+nav{border:1px solid var(--l);border-radius:99px;padding:4px;background:var(--s);top:6px}nav button{position:relative;z-index:1;border-radius:99px}#risco{top:4px;bottom:4px;left:4px;height:auto;width:calc((100% - 8px)/3)}#risco.estica{animation:estica .5s ease}
+button:not(#tipo button,nav button){transition:transform .45s cubic-bezier(.34,1.9,.55,1),border-color .2s,background .3s}button:active{transform:scale(.9)}
+.q b{display:inline-block;min-width:24px;text-align:center}
+#faixa{margin-bottom:12px}#faixa>button,#ativo{width:100%;border-radius:16px;border:1px dashed var(--a);background:linear-gradient(120deg,#7c3aed22,#c9a5ff33,#7c3aed22);background-size:200% 100%;animation:brilho 4s linear infinite}
+#ativo{display:flex;align-items:center;gap:10px;padding:10px 14px;border-style:solid;animation:brilho 4s linear infinite,sobe .6s cubic-bezier(.34,1.45,.55,1)}#ativo span{flex:1}
+s{color:var(--m);font-size:14px;margin-right:6px}.tag{position:absolute;top:6px;left:6px;background:var(--a);color:var(--on);font-weight:700;font-size:12px;border-radius:99px;padding:2px 8px;animation:sobe .5s}
+#premio{font:700 52px 'Barlow Condensed',sans-serif;color:var(--a);text-align:center;animation:estoura .9s cubic-bezier(.34,1.6,.55,1)}#premio img{width:160px;height:160px;object-fit:contain;background:#e5e3dc;border-radius:50%;padding:18px}#ptexto{text-align:center}
+@keyframes brilho{to{background-position:-200% 0}}@keyframes estoura{from{opacity:0;transform:scale(.3) rotate(-12deg)}}
+.it{position:relative;overflow:hidden}.it.sel{box-shadow:inset 0 1px 1px #fff5,inset 0 -14px 26px #7c3aed33,0 6px 22px #7c3aed44;background:linear-gradient(180deg,#c9a5ff1f,#8b4dff14),var(--s)}
+.gota{position:absolute;width:44px;height:44px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 50% 35%,#fff3,#a874ff44 60%,#a874ff11);border:1px solid #fff8;box-shadow:inset 0 0 8px #fff6}
+.brilho{position:absolute;top:0;bottom:0;left:0;width:40%;pointer-events:none;background:linear-gradient(90deg,transparent,#fff4,transparent)}
+dialog[open]{animation:liquido .65s cubic-bezier(.34,1.56,.64,1)}@keyframes liquido{from{opacity:0;transform:translateY(40px) scale(.85,.92)}}
 </style></head><body>
-<header><h1>JHOSK</h1><p class="live"><i></i>Tabela ao vivo: os itens são atualizados em tempo real</p><nav><button class="on" data-t="items">Itens</button><button data-t="sets">Sets</button><button data-t="proofs">Proofs</button></nav><input id="busca" placeholder="🔎 Pesquisar item"><div id="tipos"><button class="on" data-k="">✨ Tudo</button><button data-k="faca">🔪 Facas</button><button data-k="arma">🔫 Armas</button></div><div class="tools"><select id="ordem" aria-label="Ordenar"><option value="caro">Mais caro primeiro</option><option value="barato">Mais barato primeiro</option><option value="az">Nome: A a Z</option><option value="za">Nome: Z a A</option></select><button id="som" aria-label="Ligar ou desligar sons">🔊</button><button id="tema" aria-label="Claro ou escuro">☀️</button><button id="ajuda" aria-label="Como comprar">?</button></div></header>
+<header><div><h1>JHOSK <svg viewBox="0 0 24 22" width="22" height="20" role="img" aria-label="coração"><path fill="#e5263d" d="M12 21S1 14.3 1 6.9C1 3.6 3.5 1 6.6 1c2.2 0 4.2 1.3 5.4 3.2C13.2 2.3 15.2 1 17.4 1 20.5 1 23 3.6 23 6.9 23 14.3 12 21 12 21z"/></svg></h1><span class="live">Estoque atualizado ao vivo</span></div><button id="tema">Tema</button><button id="ajuda" aria-label="Como comprar">?</button></header>
+<div id="faixa"><button id="abrirCupom">Tem um cupom? Toque para resgatar</button></div>
+<nav><button class="on" data-t="items">Itens</button><button data-t="sets">Sets</button><button data-t="proofs">Proofs</button><i id="risco" class="vidro"></i></nav>
+<div class="filtros"><input id="busca" placeholder="Pesquisar item"><div id="tipo" role="group" aria-label="Tipo"><i id="bolha" class="vidro"></i><button class="on" data-k="">Todos</button><button data-k="faca">Facas</button><button data-k="arma">Armas</button></div><select id="ordem" aria-label="Ordenar"><option value="caro">Maior preço</option><option value="barato">Menor preço</option><option value="az">A a Z</option><option value="za">Z a A</option></select></div>
 <div id="grid">Carregando…</div><div id="proofs" hidden></div><div id="aviso" role="alert" hidden></div>
-<div id="bar"><button class="go" id="ver">Ver meu pedido</button></div>
-<dialog id="dlg"><textarea id="txt" readonly></textarea><button class="go" id="copiar">Copiar texto</button> <button id="fechar">Fechar</button></dialog>
-<dialog id="tuto"><h2>Como comprar 💜</h2><ol><li><span>🛒</span>Escolha seus itens tocando em <b>+</b></li><li><span>📋</span>Toque em <b>Ver meu pedido</b> e copie o texto</li><li><span>💬</span>Mande o texto no privado do <b>Jhosk</b></li></ol><p><i class="dot"></i>A tabela é ao vivo: os itens são atualizados em tempo real.</p><button class="go" id="entendi">Começar a escolher</button></dialog>
-<dialog id="fim"><h2>Texto copiado! ✨</h2><p>Entre no PV do <b>Jhosk</b> e cole esse texto.</p><a class="tt" href="https://www.tiktok.com/@dijota3?_r=1&amp;_t=ZS-9CVoN6GlT4I" target="_blank" rel="noopener">Ir para o TikTok do Jhosk</a><button id="voltar">Voltar à loja</button></dialog>
-<dialog id="zoom" aria-label="Imagem ampliada"><div id="lente"></div><p>Toque na imagem para aproximar</p><button id="fecharZoom">Fechar</button></dialog>
-<script src="entrega.js"></script><script src="app.js"></script></body></html>
+<div id="bar"><button class="go" id="ver">Meu pedido</button></div>
+<dialog id="dlg"><h2>Seu pedido</h2><label for="nick">Nick do Roblox (opcional, obrigatório com cupom)</label><input id="nick" maxlength="20" autocapitalize="off" autocomplete="off"><button id="temCupom">Tenho um cupom</button><p id="info" role="status"></p><pre id="txt"></pre><button class="go" id="copiar">Copiar pedido</button><button class="fechar">Continuar escolhendo</button></dialog>
+<dialog id="cup"><h2>Resgatar cupom</h2><label for="cnick">Nick do Roblox (obrigatório)</label><input id="cnick" maxlength="20" autocapitalize="off" autocomplete="off"><label for="cupom">Código do cupom</label><input id="cupom" maxlength="30" autocapitalize="characters" autocomplete="off"><button class="go" id="usar">Resgatar</button><button class="fechar">Cancelar</button></dialog>
+<dialog id="ganhou"><h2>Cupom resgatado</h2><div id="premio"></div><p id="ptexto"></p><button class="go fechar">Ver a loja</button></dialog>
+<dialog id="roleta"><h2>Sua roleta</h2><p id="rinfo"></p><div id="janela"><div id="fita"></div></div><div id="chances"></div><button class="go" id="girar">Girar agora</button><button class="fechar" id="rfim" hidden>Ver meu pedido</button></dialog>
+<dialog id="fim"><h2>Seu pedido</h2><p id="status"></p><button class="go" id="recopiar" hidden>Copiar texto</button><p>Cole o texto no privado do Jhosk.</p><a class="go" href="https://www.tiktok.com/@dijota3?_r=1&amp;_t=ZS-9CVoN6GlT4I" target="_blank" rel="noopener">Abrir o TikTok do Jhosk</a><button class="fechar">Voltar à loja</button></dialog>
+<dialog id="tuto"><h2>Como comprar</h2><ol><li>Escolha os itens tocando em +.</li><li>Abra <b>Meu pedido</b>, coloque seu nick e o cupom, se tiver.</li><li>Copie o pedido e mande no privado do Jhosk.</li></ol><p>O estoque é atualizado ao vivo.</p><button class="go fechar">Começar</button></dialog>
+<dialog id="zoom"><div id="lente"></div><p>Toque na imagem para aproximar</p><button class="fechar">Fechar</button></dialog>
+<script src="entrega.js"></script><script src="cupom-img.js"></script><script src="app.js"></script></body></html>
